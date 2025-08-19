@@ -1,0 +1,23 @@
+random_state: 42
+test_size: 0.2
+target_column: label
+weight_column: weight
+
+low_cardinality_max_unique: 20
+high_cardinality_min_unique: 21
+numeric_as_categorical_max_unique: 30
+
+threshold_strategy: f1_opt   # f1_opt | fixed
+fixed_threshold: 0.244
+
+artifacts_dir: artifacts
+models_dir: models
+
+xgb_tuning:
+  n_estimators: [200, 600]        # randint(low, high)
+  max_depth: [3, 10]             # randint(low, high)
+  learning_rate: [0.01, 0.2]     # uniform(low, width)
+  subsample: [0.6, 0.4]          # uniform(low, width)
+  colsample_bytree: [0.6, 0.4]   # uniform(low, width)
+  min_child_weight: [1, 10]      # randint(low, high)
+  gamma: [0, 5]                  # uniform(low, width)
